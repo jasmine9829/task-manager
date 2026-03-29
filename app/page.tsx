@@ -63,7 +63,7 @@ export default function Home() {
               alignItems: "center"
             }}
           >
-            <span>{t}</span>
+            <span>{t.text}</span>
 
             <button
               onClick={async () => {
@@ -72,7 +72,7 @@ export default function Home() {
                   headers: {
                     "Content-Type": "application/json",
                   },
-                  body: JSON.stringify({ index }),
+                  body: JSON.stringify({ id: t.id }),
                 });
 
                 await loadTasks(); // refresh from backend
