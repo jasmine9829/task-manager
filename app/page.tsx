@@ -66,9 +66,16 @@ export default function Home() {
             <span>{t}</span>
 
             <button
-              onClick={() => {
-                const newTasks = tasks.filter((_, i) => i !== index);
-                setTasks(newTasks);
+              onClick={async () => {
+                await fetch("/api/tasks", {
+                  method: "DELETE",
+                  headers: {
+                    "Content-Type": "application/json",
+                  },
+                  body: JSON.stringify({ index }),
+                });
+
+                await loadTasks(); // refresh from backend
               }}
               style={{ marginLeft: "10px" }}
             >
