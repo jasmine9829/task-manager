@@ -1,15 +1,33 @@
 'use client'
 
-import { useState } from "react";
+import { useState, useEffect  } from "react";
 
 export default function Home() {
   const [task, setTask] = useState("");
   const [tasks, setTasks] = useState<string[]>([]);
 
-  const addTask = () => {
+  const loadTasks = async () => {
+    const res = await fetch("/api/tasks");
+    const data = await res.json();
+    setTasks(data);
+  };
+
+  useEffect(() => {
+    loadTasks();
+  }, []);
+
+  const addTask = async () => {
     if (task.trim() !== "") {
-      setTasks([...tasks, task]);
+      await fetch("/api/tasks", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ task }),
+      });
+
       setTask("");
+      await loadTasks(); // refresh list
     }
   };
 
@@ -24,6 +42,7 @@ export default function Home() {
         onChange={(e) => setTask(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === "Enter") {
+            e.preventDefault();
             addTask();
           }
         }}
